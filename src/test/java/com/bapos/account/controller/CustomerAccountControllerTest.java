@@ -107,6 +107,9 @@ class CustomerAccountControllerTest {
         mockMvc.perform(get("/api/v1/account/99999999"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.transactionStatusCode").value(404))
-                .andExpect(jsonPath("$.transactionStatusDescription").value("Customer not found"));
+                .andExpect(jsonPath("$.transactionStatusDescription").value("Customer not found"))
+                .andExpect(jsonPath("$.customerNumber").doesNotExist())
+                .andExpect(jsonPath("$.customerName").doesNotExist())
+                .andExpect(jsonPath("$.savings").doesNotExist());
     }
 }
