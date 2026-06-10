@@ -39,6 +39,39 @@
       "response": []
     },
     {
+      "name": "Create Customer Account - Missing Email",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"customerName\": \"Test\",\n  \"customerMobile\": \"09081234567\",\n  \"address1\": \"test\",\n  \"address2\": \"test\",\n  \"accountType\": \"S\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/account",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "account"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
       "name": "Get Customer Account - Found",
       "request": {
         "method": "GET",
@@ -87,7 +120,7 @@
     },
     {
       "key": "customerNumber",
-      "value": "12345678",
+      "value": "10000010",
       "type": "string"
     },
     {
