@@ -13,6 +13,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
@@ -75,5 +76,37 @@ class CustomerAccountControllerTest {
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.transactionStatusCode").value(400))
                 .andExpect(jsonPath("$.transactionStatusDescription").exists());
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/account/{customerNumber} returns 302 when customer exists")
+    void getAccountReturns302WhenFound() throws Exception {
+        CustomerAccount existingAccount = new CustomerAccount();
+        existingAccount.setCustomerNumber(12345678L);
+        existingAccount.setCustomerName("Test");
+        existingAccount.setCustomerMobile("09081234567");
+        existingAccount.setCustomerEmail("test12345@gmail.com");
+        existingAccount.setAddress1("test");
+        existingAccount.setAddress2("test");
+        existingAccount.setAccountType(AccountType.S);
+
+        when(customerAccountService.findByCustomerNumber(12345678L)).thenReturn(java.util.Optional.of(existingAccount));
+
+        mockMvc.perform(get("/api/v1/account/12345678"))
+                .andExpect(status().isFound())
+                .andExpect(jsonPath("$.customerNumber").value(12345678))
+                .andExpect(jsonPath("$.transactionStatusCode").value(302))
+                .andExpect(jsonPath("$.transactionStatusDescription").value("Customer Account found"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/account/{customerNumber} returns 404 when customer missing")
+    void getAccountReturns404WhenMissing() throws Exception {
+        when(customerAccountService.findByCustomerNumber(99999999L)).thenReturn(java.util.Optional.empty());
+
+        mockMvc.perform(get("/api/v1/account/99999999"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.transactionStatusCode").value(404))
+                .andExpect(jsonPath("$.transactionStatusDescription").value("Customer not found"));
     }
 }

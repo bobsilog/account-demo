@@ -37,12 +37,62 @@
         }
       },
       "response": []
+    },
+    {
+      "name": "Get Customer Account - Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/account/{{customerNumber}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "account",
+            "{{customerNumber}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Customer Account - Not Found",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/account/{{missingCustomerNumber}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "account",
+            "{{missingCustomerNumber}}"
+          ]
+        }
+      },
+      "response": []
     }
   ],
   "variable": [
     {
       "key": "baseUrl",
       "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "customerNumber",
+      "value": "12345678",
+      "type": "string"
+    },
+    {
+      "key": "missingCustomerNumber",
+      "value": "99999999",
       "type": "string"
     }
   ]

@@ -1,5 +1,6 @@
 package com.bapos.account.domain;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.EnumType;
@@ -7,8 +8,11 @@ import javax.persistence.Enumerated;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "customer_account")
@@ -42,6 +46,9 @@ public class CustomerAccount {
 
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt;
+
+    @OneToMany(mappedBy = "customerAccount", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<CustomerBankAccount> bankAccounts = new ArrayList<>();
 
     public Long getId() {
         return id;
@@ -105,6 +112,19 @@ public class CustomerAccount {
 
     public void setAccountType(AccountType accountType) {
         this.accountType = accountType;
+    }
+
+    public List<CustomerBankAccount> getBankAccounts() {
+        return bankAccounts;
+    }
+
+    public void setBankAccounts(List<CustomerBankAccount> bankAccounts) {
+        this.bankAccounts = bankAccounts;
+    }
+
+    public void addBankAccount(CustomerBankAccount bankAccount) {
+        bankAccount.setCustomerAccount(this);
+        this.bankAccounts.add(bankAccount);
     }
 
     public LocalDateTime getCreatedAt() {
